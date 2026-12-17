@@ -48,3 +48,33 @@ Most AI coding agents dump the **entire repository** into the LLM prompt before 
         │
         ▼
   5. pytest Verification      ──► Proves the fix passes (1 call / task)
+
+---
+
+## Benchmark Results
+
+Evaluated locally on Apple Silicon using `qwen2.5:3b` via Ollama. Both runs use identical hardware and model weights — the only difference is **full-repo prompting (Baseline)** vs. **AST dependency-ranked context (TokenSlim-X)**.
+
+| Metric | Baseline (Full Repo) | TokenSlim-X (Optimized) | Delta |
+| :--- | :---: | :---: | :---: |
+| **Tasks Evaluated** | 3 (`average_bug`, `invoice_engine`, `payroll_pipeline`) | 3 | — |
+| **Pass Rate (1st Attempt)** | 3 / 3 | 3 / 3 | Maintained |
+| **Total Tokens Used** | `3,979` | `1,845` | **−53.6%** |
+| **Largest Repo (`payroll_pipeline`, 10 files)** | All 10 files sent | 3-file chain (`payroll.py` → `overtime.py` → `rates.py`) | **−66.4%** |
+
+### Case Study: `payroll_pipeline` (10 nodes · 2 edges)
+
+Instead of prompting all 10 files, TokenSlim-X maps the dependency graph and isolates the exact connected chain:
+
+- **Included (3 files):** `payroll.py` → `overtime.py` → `rates.py`
+- **Pruned (7 isolated files):** `audit_trail.py`, `bank_export.py`, `bonus_rules.py`, `department_budget.py`, `holiday_calendar.py`, `leave_tracker.py`, `notify_hr.py`
+
+---
+
+## Quickstart
+
+### Prerequisites
+- Python 3.10+
+- [Ollama](https://ollama.com/) installed with `qwen2.5:3b` pulled:
+  ```bash
+  ollama pull qwen2.5:3b
