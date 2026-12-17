@@ -6,18 +6,39 @@ load_dotenv()
 
 key = os.environ.get("LLM_API_KEY", "")
 base = os.environ.get("LLM_BASE_URL") or None
-print("key set:", bool(key) and key != "your_key_here", "| key length:", len(key))
-print("model in .env:", os.environ.get("LLM_MODEL"))
+configured_model = os.environ.get("LLM_MODEL", "")
 
-client = OpenAI(api_key=key, base_url=base)
+print("API key loaded:", bool(key) and key != "your_key_here")
+print("Configured model:", configured_model)
 
-for model in ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-flash-latest"]:
+client = OpenAI(
+    api_key=key,
+    base_url=base,
+    timeout=30.0,
+    max_retries=0
+)
+
+models = list(dict.fromkeys([
+    configured_model,
+    "gemini-flash-latest"
+]))
+
+for model in models:
+    if not model:
+        continue
+
     try:
-        r = client.chat.completions.create(
+        response = client.chat.completions.create(
             model=model,
-            messages=[{"role": "user", "content": "Say hi"}],
+            messages=[
+                {"role": "user", "content": "Reply with: TokenSlim online"}
+            ],
+            temperature=0
         )
+
         print("WORKS:", model)
-    except Exception as e:
-        body = getattr(e, "body", None) or str(e)
-        print("FAILED:", model, "->", str(body)[:300])
+        print("Response:", response.choices[0].message.content)
+
+    except Exception as error:
+        print("FAILED:", model)
+        print(type(error).__name__, str(error)[:500])

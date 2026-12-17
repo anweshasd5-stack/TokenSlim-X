@@ -1,0 +1,41 @@
+[
+  {
+    "task": "average_bug",
+    "passed": true,
+    "initial_pass": false,
+    "patch_applied": true,
+    "files_included": 3,
+    "files_changed": 2,
+    "context_characters": 481,
+    "tokens": 448,
+    "calls": 1,
+    "latency_seconds": 4.349,
+    "verification_output": "..                                                                       [100%]\n2 passed in 0.00s\n"
+  },
+  {
+    "task": "invoice_engine",
+    "passed": true,
+    "initial_pass": false,
+    "patch_applied": true,
+    "files_included": 9,
+    "files_changed": 1,
+    "context_characters": 3190,
+    "tokens": 1477,
+    "calls": 1,
+    "latency_seconds": 12.115,
+    "verification_output": "..                                                                       [100%]\n2 passed in 0.01s\n"
+  },
+  {
+    "task": "payroll_pipeline",
+    "passed": false,
+    "initial_pass": false,
+    "patch_applied": true,
+    "files_included": 11,
+    "files_changed": 1,
+    "context_characters": 5951,
+    "tokens": 2054,
+    "calls": 1,
+    "latency_seconds": 10.115,
+    "verification_output": "\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_payroll.py ____________________\nImportError while importing test module '/private/var/folders/nb/1myg1kb570l96vgs1wnyl1vm0000gp/T/tokenslim_baseline_f98_guvr/payroll_pipeline/tests/test_payroll.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_payroll.py:1: in <module>\n    from rates import calculate_overtime_rate\nrates.py:1: in <module>\n    from rates import calculate_overtime_rate\nE   ImportError: cannot import name 'calculate_overtime_rate' from 'rates' (consider renaming '/private/var/folders/nb/1myg1kb570l96vgs1wnyl1vm0000gp/T/tokenslim_baseline_f98_guvr/payroll_pipeline/rates.py' if it has the same name as a library you intended to import)\n=========================== short test summary info ============================\nERROR tests/test_payroll.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.07s\n"
+  }
+]
